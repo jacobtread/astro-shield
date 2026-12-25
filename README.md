@@ -43,10 +43,6 @@ export default defineConfig({
 });
 ```
 
-## Learn more
-
-- [Astro-Shield Documentation](https://astro-shield.kindspells.dev)
-
 ## Other Relevant Guidelines
 
 - [Code of Conduct](https://github.com/KindSpells/astro-shield?tab=coc-ov-file)

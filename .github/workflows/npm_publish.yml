@@ -30,7 +30,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Publish to NPM registry
         run: pnpm publish --provenance --no-git-checks --access public
-        working-directory: ./@jacobtread/astro-shield
         env:
           NPM_CONFIG_PROVENANCE: "true"
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

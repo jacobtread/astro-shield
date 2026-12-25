@@ -1,8 +1,62 @@
 {
-  "name": "@jacobtread/root",
-  "private": true,
-  "version": "1.0.0",
-  "license": "MIT",
+  "name": "@jacobtread/astro-shield",
+  "version": "3.0.0",
+  "description": "Astro integration to enhance your website's security with SubResource Integrity hashes, Content-Security-Policy headers, and other techniques.",
+  "private": false,
+  "type": "module",
+  "main": "dist/main.mjs",
+  "types": "dist/main.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.mts",
+      "import": "./dist/main.mjs",
+      "default": "./dist/main.mjs"
+    },
+    "./core": {
+      "import": "./dist/core.mjs",
+      "default": "./dist/core.mjs"
+    },
+    "./state": {
+      "import": "./dist/state.mjs",
+      "default": "./dist/state.mjs"
+    }
+  },
+  "imports": {
+    "#as/*": {
+      "types": "./src/*.mts",
+      "import": "./dist/*.mjs"
+    }
+  },
+  "files": [
+    "dist/*"
+  ],
+  "scripts": {
+    "build": "rm -rf ./dist && rollup --config ./rollup.config.mjs",
+    "ci": "pnpm run lint",
+    "format": "biome format --write .",
+    "install-githooks": "if [ -d .git ]; then git config core.hooksPath .hooks; fi",
+    "lint": "pnpm lint:biome && pnpm lint:publint && pnpm lint:tsc",
+    "lint:biome": "biome lint . --error-on-warnings",
+    "lint:publint": "pnpm build && publint",
+    "lint:tsc": "tsc -p . --noEmit",
+    "prepublishOnly": "pnpm lint && pnpm test:unit:cov",
+    "test": "pnpm run test:unit:cov && pnpm run test:e2e",
+    "test:e2e": "pnpm build && vitest -c vitest.config.e2e.mts run",
+    "test:unit": "pnpm build && vitest -c vitest.config.unit.mts run",
+    "test:unit:cov": "pnpm build && vitest -c vitest.config.unit.mts run --coverage"
+  },
+  "keywords": [
+    "astro",
+    "astro-component",
+    "astro-integration",
+    "code-generation",
+    "csp",
+    "content-security-policy",
+    "security",
+    "sri",
+    "subresource-integrity",
+    "withastro"
+  ],
   "contributors": [
     {
       "name": "Andres Correa Casablanca",
@@ -13,22 +67,43 @@
       "url": "https://jacobtread.com/"
     }
   ],
+  "license": "MIT",
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
+    "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.10",
+    "get-tsconfig": "^4.8.1",
     "publint": "^0.2.12",
+    "rollup": "^4.24.3",
+    "rollup-plugin-dts": "^6.1.1",
+    "rollup-plugin-esbuild": "^6.1.1",
+    "typescript": "^5.6.3",
+    "vite": "^8.2.1",
     "vitest": "^4.1.10"
   },
+  "repository": {
+    "url": "https://github.com/jacobtread/astro-shield"
+  },
+  "homepage": "https://github.com/jacobtread/astro-shield",
+  "bugs": "https://github.com/kindspells/astro-shield/issues",
+  "funding": [
+    {
+      "type": "opencollective",
+      "url": "https://opencollective.com/kindspells-labs"
+    },
+    {
+      "type": "individual",
+      "url": "https://ko-fi.com/coderspirit"
+    }
+  ],
+  "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621",
   "engines": {
     "node": ">= 22.9.0"
   },
-  "packageManager": "pnpm@11.22.0",
-  "scripts": {
-    "build": "pnpm --filter @jacobtread/astro-shield run build && pnpm --filter @jacobtread/astro-shield-docs run build",
-    "ci": "pnpm --filter @jacobtread/astro-shield run lint",
-    "format": "biome format --write .",
-    "install-githooks": "if [ -d .git ]; then git config core.hooksPath .hooks; fi",
-    "lint": "pnpm --filter @jacobtread/astro-shield run lint",
-    "test": "pnpm --filter @jacobtread/astro-shield run test:unit:cov && pnpm --filter @jacobtread/astro-shield run test:e2e"
+  "publishConfig": {
+    "provenance": true
   }
 }
