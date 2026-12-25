@@ -625,7 +625,7 @@ describe("updateStaticPageSriHashes", () => {
 				<title>My Test Page</title>
 			</head>
 			<body>
-				<script type="module" src="/state.mjs" integrity="sha256-QWsaFEnX+WR6YRDu3sfCvgRfKaSwadfcs+6cHP30+YA="></script>
+				<script type="module" src="/state.mjs" integrity="sha256-5kwfY4gCx7s1axq737NKdBvazn3fwsMXMODb5AMVseo="></script>
 			</body>
 		</html>`;
 
@@ -643,7 +643,7 @@ describe("updateStaticPageSriHashes", () => {
 
     expect(
       h.extScriptHashes.has(
-        "sha256-QWsaFEnX+WR6YRDu3sfCvgRfKaSwadfcs+6cHP30+YA=",
+        "sha256-5kwfY4gCx7s1axq737NKdBvazn3fwsMXMODb5AMVseo=",
       ),
     ).toBe(true);
     expect(h.inlineScriptHashes.size).toBe(0);

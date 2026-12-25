@@ -31,7 +31,7 @@
     "dist/*"
   ],
   "scripts": {
-    "build": "rm -rf ./dist && rollup --config ./rollup.config.mjs",
+    "build": "vite build --config vite.config.mts",
     "ci": "pnpm run lint",
     "format": "biome format --write .",
     "install-githooks": "if [ -d .git ]; then git config core.hooksPath .hooks; fi",
@@ -75,14 +75,12 @@
     "@biomejs/biome": "^1.9.4",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.10",
-    "get-tsconfig": "^4.8.1",
+    "@microsoft/api-extractor": "^7.61.2",
     "publint": "^0.2.12",
-    "rollup": "^4.24.3",
-    "rollup-plugin-dts": "^6.1.1",
-    "rollup-plugin-esbuild": "^6.1.1",
     "typescript": "^5.6.3",
     "vite": "^8.2.1",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "unplugin-dts": "^1.1.2"
   },
   "repository": {
     "url": "https://github.com/jacobtread/astro-shield"
