@@ -15,7 +15,6 @@
   ],
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "@moonrepo/cli": "^1.41.7",
     "@vitest/coverage-v8": "^4.1.10",
     "publint": "^0.2.12",
     "vitest": "^4.1.10"
@@ -25,7 +24,11 @@
   },
   "packageManager": "pnpm@11.22.0",
   "scripts": {
+    "build": "pnpm --filter @jacobtread/astro-shield run build && pnpm --filter @jacobtread/astro-shield-docs run build",
+    "ci": "pnpm --filter @jacobtread/astro-shield run lint",
     "format": "biome format --write .",
-    "install-githooks": "if [ -d .git ]; then git config core.hooksPath .hooks; fi"
+    "install-githooks": "if [ -d .git ]; then git config core.hooksPath .hooks; fi",
+    "lint": "pnpm --filter @jacobtread/astro-shield run lint",
+    "test": "pnpm --filter @jacobtread/astro-shield run test:unit:cov && pnpm --filter @jacobtread/astro-shield run test:e2e"
   }
 }

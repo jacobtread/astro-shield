@@ -31,16 +31,16 @@
         "dist/*"
     ],
     "scripts": {
-        "build": "moon run build",
+        "build": "rm -rf ./dist && rollup --config ./rollup.config.mjs",
         "format": "biome format --write .",
-        "lint": "moon run lint",
-        "lint:biome": "moon run lint.biome",
-        "lint:publint": "moon run lint.publint",
-        "lint:tsc": "moon run lint.tsc",
+        "lint": "pnpm lint:biome && pnpm lint:publint && pnpm lint:tsc",
+        "lint:biome": "biome lint . --error-on-warnings",
+        "lint:publint": "pnpm build && publint",
+        "lint:tsc": "tsc -p . --noEmit",
         "prepublishOnly": "pnpm lint && pnpm test:unit:cov",
-        "test:e2e": "moon run test.e2e",
-        "test:unit": "moon run test.unit",
-        "test:unit:cov": "moon run test.unit.cov"
+        "test:e2e": "pnpm build && vitest -c vitest.config.e2e.mts run",
+        "test:unit": "pnpm build && vitest -c vitest.config.unit.mts run",
+        "test:unit:cov": "pnpm build && vitest -c vitest.config.unit.mts run --coverage"
     },
     "keywords": [
         "astro",

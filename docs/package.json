@@ -4,7 +4,7 @@
     "version": "1.4.0",
     "scripts": {
         "astro": "astro",
-        "build": "moon run build",
+        "build": "sst install && astro check && astro build",
         "sst:deploy": "sst deploy --stage prod",
         "dev": "sst dev astro dev",
         "preview": "astro preview",
