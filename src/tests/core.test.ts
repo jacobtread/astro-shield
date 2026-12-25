@@ -7,22 +7,22 @@
 import { readdir, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { assert, beforeEach, describe, expect, it } from "vitest";
+import { assert, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   arraysEqual,
   generateSRIHash,
   generateSRIHashesModule,
+  getAstroConfigSetup,
   getCSPMiddlewareHandler,
   getMiddlewareHandler,
-  regexProcessors,
+  getViteMiddlewarePlugin,
   pageHashesEqual,
+  regexProcessors,
   scanAllowLists,
   scanForNestedResources,
   sriHashesEqual,
   updateDynamicPageSriHashes,
   updateStaticPageSriHashes,
-  getAstroConfigSetup,
-  getViteMiddlewarePlugin,
 } from "../core.ts";
 import { doesFileExist } from "../fs.ts";
 
@@ -486,6 +486,22 @@ describe("generateSRIHash", () => {
 });
 
 describe("updateStaticPageSriHashes", () => {
+  const remoteScriptContent = "export const test = true;";
+  const remoteScriptHash =
+    "sha256-hTXgiTcAOWmSDahrqpKTY92T3h/7It7AkRfswBSzlKw=";
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const mockRemoteScriptFetch = () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(remoteScriptContent));
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  };
+
   it("adds sri hash to inline script", async () => {
     const content = `<html>
 			<head>
@@ -653,7 +669,8 @@ describe("updateStaticPageSriHashes", () => {
 
   it("adds sri hash to external script (cross origin)", async () => {
     const remoteScript =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+    const fetchMock = mockRemoteScriptFetch();
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -668,7 +685,7 @@ describe("updateStaticPageSriHashes", () => {
 				<title>My Test Page</title>
 			</head>
 			<body>
-				<script type="module" src="${remoteScript}" integrity="sha256-i4WR4ifasidZIuS67Rr6Knsy7/hK1xbVTc8ZAmnAv1Q=" crossorigin="anonymous"></script>
+				<script type="module" src="${remoteScript}" integrity="${remoteScriptHash}" crossorigin="anonymous"></script>
 			</body>
 		</html>`;
 
@@ -682,10 +699,11 @@ describe("updateStaticPageSriHashes", () => {
     );
 
     expect(updated).toEqual(expected);
+    expect(fetchMock).toHaveBeenCalledWith(remoteScript, { method: "GET" });
     expect(h.extScriptHashes.size).toBe(1);
     expect(
       h.extScriptHashes.has(
-        "sha256-i4WR4ifasidZIuS67Rr6Knsy7/hK1xbVTc8ZAmnAv1Q=",
+        remoteScriptHash,
       ),
     ).toBe(true);
     expect(h.inlineScriptHashes.size).toBe(0);
@@ -695,7 +713,8 @@ describe("updateStaticPageSriHashes", () => {
 
   it("adds sri hash to external script without duplicating the crossorigin attribute (cross origin)", async () => {
     const remoteScript =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+    const fetchMock = mockRemoteScriptFetch();
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -710,7 +729,7 @@ describe("updateStaticPageSriHashes", () => {
 				<title>My Test Page</title>
 			</head>
 			<body>
-				<script type="module" src="${remoteScript}" crossorigin="anonymous" integrity="sha256-i4WR4ifasidZIuS67Rr6Knsy7/hK1xbVTc8ZAmnAv1Q="></script>
+				<script type="module" src="${remoteScript}" crossorigin="anonymous" integrity="${remoteScriptHash}"></script>
 			</body>
 		</html>`;
 
@@ -724,10 +743,11 @@ describe("updateStaticPageSriHashes", () => {
     );
 
     expect(updated).toEqual(expected);
+    expect(fetchMock).toHaveBeenCalledWith(remoteScript, { method: "GET" });
     expect(h.extScriptHashes.size).toBe(1);
     expect(
       h.extScriptHashes.has(
-        "sha256-i4WR4ifasidZIuS67Rr6Knsy7/hK1xbVTc8ZAmnAv1Q=",
+        remoteScriptHash,
       ),
     ).toBe(true);
     expect(h.inlineScriptHashes.size).toBe(0);
@@ -737,7 +757,8 @@ describe("updateStaticPageSriHashes", () => {
 
   it('adds sri hash to external script (cross origin, "relative protocol")', async () => {
     const remoteScript =
-      "//raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "//raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+    const fetchMock = mockRemoteScriptFetch();
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -752,7 +773,7 @@ describe("updateStaticPageSriHashes", () => {
 				<title>My Test Page</title>
 			</head>
 			<body>
-				<script type="module" src="${remoteScript}" integrity="sha256-i4WR4ifasidZIuS67Rr6Knsy7/hK1xbVTc8ZAmnAv1Q=" crossorigin="anonymous"></script>
+				<script type="module" src="${remoteScript}" integrity="${remoteScriptHash}" crossorigin="anonymous"></script>
 			</body>
 		</html>`;
 
@@ -766,10 +787,13 @@ describe("updateStaticPageSriHashes", () => {
     );
 
     expect(updated).toEqual(expected);
+    expect(fetchMock).toHaveBeenCalledWith(`https:${remoteScript}`, {
+      method: "GET",
+    });
     expect(h.extScriptHashes.size).toBe(1);
     expect(
       h.extScriptHashes.has(
-        "sha256-i4WR4ifasidZIuS67Rr6Knsy7/hK1xbVTc8ZAmnAv1Q=",
+        remoteScriptHash,
       ),
     ).toBe(true);
     expect(h.inlineScriptHashes.size).toBe(0);
@@ -1137,7 +1161,7 @@ describe("updateDynamicPageSriHashes", () => {
 
   it("removes external script when not explicitly allowed (cross origin)", () => {
     const remoteScript =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -1186,7 +1210,7 @@ describe("updateDynamicPageSriHashes", () => {
 
   it("adds sri hash to external script when allow-listed (cross origin)", () => {
     const remoteScript =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -1233,7 +1257,7 @@ describe("updateDynamicPageSriHashes", () => {
 
   it("adds sri hash to external script without duplicating the crossorigin attribute when allow-listed (cross origin)", () => {
     const remoteScript =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -1280,7 +1304,7 @@ describe("updateDynamicPageSriHashes", () => {
 
   it('adds sri hash to external script when allow-listed (cross origin, "relative protocl")', () => {
     const remoteScript =
-      "//raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "//raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
     const content = `<html>
 			<head>
 				<title>My Test Page</title>
@@ -1681,9 +1705,9 @@ describe("updateDynamicPageSriHashes", () => {
 describe("scanAllowLists", () => {
   it("populates hashes collection with hashes from allow-listed resources", async () => {
     const scriptUrl =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/ae9521048f2129f633c075b7f7ef24e11bbd1884/main.mjs";
     const styleUrl =
-      "https://raw.githubusercontent.com/KindSpells/astro-shield/26fdf5399d79baa3a8ea70ded526116b0bfc06ed/e2e/fixtures/hybrid2/src/styles/normalize.css";
+      "https://raw.githubusercontent.com/jacobtread/astro-shield/26fdf5399d79baa3a8ea70ded526116b0bfc06ed/e2e/fixtures/hybrid2/src/styles/normalize.css";
 
     const h = getEmptyHashes();
     await scanAllowLists(
