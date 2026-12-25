@@ -10,8 +10,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@astrojs/node": "^11.1.4",
-    "astro": "^7.0.0"
+    "@astrojs/node": "^11.2.2",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@jacobtread/astro-shield": "workspace:*"

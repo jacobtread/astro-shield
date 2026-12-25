@@ -8,3 +8,7 @@ allowBuilds:
   '@biomejs/biome': true
   esbuild: true
   sharp: true
+minimumReleaseAgeExclude:
+  - smol-toml@1.8.1
+  - vite@8.2.5
+  - domutils@4.0.3

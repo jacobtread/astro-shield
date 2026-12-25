@@ -77,14 +77,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "@types/node": "^24.0.0",
-    "@vitest/coverage-v8": "^4.1.10",
     "@microsoft/api-extractor": "^7.61.2",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^4.1.12",
     "publint": "^0.2.12",
-    "typescript": "^5.6.3",
-    "vite": "^8.2.1",
-    "vitest": "^4.1.10",
-    "unplugin-dts": "^1.1.2"
+    "typescript": "^5.9.3",
+    "unplugin-dts": "^1.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
   },
   "repository": {
     "url": "https://github.com/jacobtread/astro-shield"
