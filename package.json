@@ -5,10 +5,10 @@
   "private": false,
   "type": "module",
   "main": "dist/main.mjs",
-  "types": "dist/main.d.mts",
+  "types": "dist/main.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/main.d.mts",
+      "types": "./dist/main.d.ts",
       "import": "./dist/main.mjs",
       "default": "./dist/main.mjs"
     },
@@ -23,7 +23,7 @@
   },
   "imports": {
     "#as/*": {
-      "types": "./src/*.mts",
+      "types": "./src/*.ts",
       "import": "./dist/*.mjs"
     }
   },
@@ -31,7 +31,7 @@
     "dist/*"
   ],
   "scripts": {
-    "build": "vite build --config vite.config.mts",
+    "build": "vite build --config vite.config.ts",
     "ci": "pnpm run lint",
     "format": "biome format --write .",
     "install-githooks": "if [ -d .git ]; then git config core.hooksPath .hooks; fi",
@@ -41,9 +41,9 @@
     "lint:tsc": "tsc -p . --noEmit",
     "prepublishOnly": "pnpm lint && pnpm test:unit:cov",
     "test": "pnpm run test:unit:cov && pnpm run test:e2e",
-    "test:e2e": "pnpm build && vitest -c vitest.config.e2e.mts run",
-    "test:unit": "pnpm build && vitest -c vitest.config.unit.mts run",
-    "test:unit:cov": "pnpm build && vitest -c vitest.config.unit.mts run --coverage"
+    "test:e2e": "pnpm build && vitest -c vitest.config.e2e.ts run",
+    "test:unit": "pnpm build && vitest -c vitest.config.unit.ts run",
+    "test:unit:cov": "pnpm build && vitest -c vitest.config.unit.ts run --coverage"
   },
   "keywords": [
     "astro",

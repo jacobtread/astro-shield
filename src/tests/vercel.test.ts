@@ -2,15 +2,15 @@ import { resolve } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import type { VercelConfig } from '../vercel.mts'
+import type { VercelConfig } from '../vercel.ts'
 import {
 	buildVercelConfig,
 	mergeVercelConfig,
 	parseVercelConfig,
 	readVercelConfigFile,
 	serializeVercelConfig,
-} from '../vercel.mts'
-import type { Logger } from '../types.mts'
+} from '../vercel.ts'
+import type { Logger } from '../types.ts'
 
 describe('parseVercelConfig', () => {
 	it('parses a valid minimal Vercel config', () => {

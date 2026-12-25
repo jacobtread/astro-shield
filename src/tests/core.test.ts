@@ -23,8 +23,8 @@ import {
   updateStaticPageSriHashes,
   getAstroConfigSetup,
   getViteMiddlewarePlugin,
-} from "../core.mts";
-import { doesFileExist } from "../fs.mts";
+} from "../core.ts";
+import { doesFileExist } from "../fs.ts";
 
 type SriHashes = {
   scripts: Record<string, string>;
@@ -625,7 +625,7 @@ describe("updateStaticPageSriHashes", () => {
 				<title>My Test Page</title>
 			</head>
 			<body>
-				<script type="module" src="/state.mjs" integrity="sha256-5kwfY4gCx7s1axq737NKdBvazn3fwsMXMODb5AMVseo="></script>
+				<script type="module" src="/state.mjs" integrity="sha256-RtPZwrVyJjW4j6laVwMgMRTYy+kxnmXS9nMSCbDxkE8="></script>
 			</body>
 		</html>`;
 
@@ -643,7 +643,7 @@ describe("updateStaticPageSriHashes", () => {
 
     expect(
       h.extScriptHashes.has(
-        "sha256-5kwfY4gCx7s1axq737NKdBvazn3fwsMXMODb5AMVseo=",
+      		"sha256-RtPZwrVyJjW4j6laVwMgMRTYy+kxnmXS9nMSCbDxkE8=",
       ),
     ).toBe(true);
     expect(h.inlineScriptHashes.size).toBe(0);

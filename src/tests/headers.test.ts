@@ -12,8 +12,8 @@ import {
 	serialiseCspDirectives,
 	serialiseHashes,
 	setSrcDirective,
-} from '../headers.mjs'
-import type { CSPDirectives, SecurityHeadersOptions } from '../types.mts'
+} from '../headers.ts'
+import type { CSPDirectives, SecurityHeadersOptions } from '../types.ts'
 
 describe('serialiseHashes', () => {
 	it('returns an empty string for an empty set', () => {

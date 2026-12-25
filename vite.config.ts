@@ -13,9 +13,9 @@ export default defineConfig({
 	build: {
 		lib: {
 			entry: {
-				core: 'src/core.mts',
-				main: 'src/main.mts',
-				state: 'src/state.mts',
+				core: 'src/core.ts',
+				main: 'src/main.ts',
+				state: 'src/state.ts',
 			},
 			formats: ['es'],
 			fileName: (_format, entryName) => `${entryName}.mjs`,

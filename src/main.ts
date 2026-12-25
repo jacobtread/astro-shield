@@ -7,7 +7,7 @@
 import type { AstroIntegration } from 'astro'
 
 import { getAstroBuildDone, getAstroConfigSetup } from '#as/core'
-import type { IntegrationState, ShieldOptions, SRIOptions } from './types.mts'
+import type { IntegrationState, ShieldOptions, SRIOptions } from './types.ts'
 
 const logWarn = (msg: string): void =>
 	console.warn(`\nWARNING (@jacobtread/astro-shield):\n\t${msg}\n`)

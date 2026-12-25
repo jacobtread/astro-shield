@@ -12,7 +12,7 @@ import type {
 	IntegrationState,
 	Logger,
 	SRIOptions,
-} from './types.mts'
+} from './types.ts'
 
 /** @internal */
 export const doesFileExist = async (path: string): Promise<boolean> => {

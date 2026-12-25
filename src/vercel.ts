@@ -5,11 +5,11 @@ import type {
 	PerPageHashes,
 	PerPageHashesCollection,
 	SecurityHeadersOptions,
-} from './types.mts'
-import { doesFileExist } from './fs.mts'
+} from './types.ts'
+import { doesFileExist } from './fs.ts'
 import { readFile, writeFile, readdir } from 'node:fs/promises'
 import type { AstroConfig } from 'astro'
-import { serialiseCspDirectives, setSrcDirective } from './headers.mts'
+import { serialiseCspDirectives, setSrcDirective } from './headers.ts'
 
 type VercelRoute = {
 	src: string

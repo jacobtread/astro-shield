@@ -10,11 +10,11 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "v8",
-      include: ["src/*.mts"],
+      include: ["src/*.ts"],
       exclude: [
         "src/tests/**/*",
         "src/e2e/**/*",
-        "src/types.mts",
+        "src/types.ts",
         "coverage/**/*",
         "coverage-e2e/**/*",
         "coverage-unit/**/*",
@@ -27,6 +27,6 @@ export default defineConfig({
       },
       reportsDirectory: "coverage-unit",
     },
-    include: ["src/**/tests/**/*.test.mts"],
+    include: ["src/**/tests/**/*.test.ts"],
   },
 });

@@ -5,9 +5,9 @@ import type {
 	PerPageHashes,
 	PerPageHashesCollection,
 	SecurityHeadersOptions,
-} from './types.mts'
-import { serialiseCspDirectives, setSrcDirective } from './headers.mts'
-import { doesFileExist } from './fs.mts'
+} from './types.ts'
+import { serialiseCspDirectives, setSrcDirective } from './headers.ts'
+import { doesFileExist } from './fs.ts'
 
 type HeaderEntry = {
 	key: string

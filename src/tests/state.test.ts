@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { getGlobalHashes } from '../state.mts'
+import { getGlobalHashes } from '../state.ts'
 
 describe('getGlobalHashes', () => {
 	it('returns a singleton', () => {

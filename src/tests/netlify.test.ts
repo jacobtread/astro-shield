@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import type { NetlifyHeadersRawConfig } from '../netlify.mts'
+import type { NetlifyHeadersRawConfig } from '../netlify.ts'
 import {
 	buildNetlifyHeadersConfig,
 	comparePathEntries,
@@ -11,7 +11,7 @@ import {
 	parseNetlifyHeadersConfig,
 	readNetlifyHeadersFile,
 	serializeNetlifyHeadersConfig,
-} from '../netlify.mts'
+} from '../netlify.ts'
 
 const testEntries = [
 	{ comment: '# This is a test config file' },

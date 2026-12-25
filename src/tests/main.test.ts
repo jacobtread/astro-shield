@@ -7,7 +7,7 @@
 import type { AstroIntegration } from 'astro'
 import { describe, expect, it } from 'vitest'
 
-import defaultIntegrationExport, { shield } from '../main.mts'
+import defaultIntegrationExport, { shield } from '../main.ts'
 
 describe('sriCSP', () => {
 	const defaultIntegrationKeys = [

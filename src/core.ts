@@ -12,8 +12,8 @@ import { fileURLToPath } from "node:url";
 import type { AstroIntegration, MiddlewareHandler } from "astro";
 import type { Plugin, PluginOption } from "vite";
 
-import { doesFileExist, scanDirectory } from "./fs.mts";
-import { patchHeaders } from "./headers.mts";
+import { doesFileExist, scanDirectory } from "./fs.ts";
+import { patchHeaders } from "./headers.ts";
 import type {
   HashesCollection,
   IntegrationState,
@@ -23,10 +23,10 @@ import type {
   SecurityHeadersOptions,
   SRIOptions,
   StrictShieldOptions,
-} from "./types.mts";
-import { patchNetlifyHeadersConfig } from "./netlify.mts";
-import { exhaustiveGuard } from "./utils.mts";
-import { patchVercelHeadersConfig } from "./vercel.mts";
+} from "./types.ts";
+import { patchNetlifyHeadersConfig } from "./netlify.ts";
+import { exhaustiveGuard } from "./utils.ts";
+import { patchVercelHeadersConfig } from "./vercel.ts";
 
 type AstroHooks = AstroIntegration["hooks"];
 

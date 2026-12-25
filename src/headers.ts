@@ -1,9 +1,9 @@
-import type { CSPDirectiveNames, PerPageHashes } from './types.mts'
+import type { CSPDirectiveNames, PerPageHashes } from './types.ts'
 import type {
 	CSPDirectives,
 	CSPOptions,
 	SecurityHeadersOptions,
-} from './types.mts'
+} from './types.ts'
 
 export const serialiseHashes = (hashes: Set<string>): string =>
 	Array.from(hashes)

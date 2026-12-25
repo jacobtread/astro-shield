@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-import type { MiddlewareHashes } from './types.mts'
+import type { MiddlewareHashes } from './types.ts'
 
 let globalHashes: MiddlewareHashes
 

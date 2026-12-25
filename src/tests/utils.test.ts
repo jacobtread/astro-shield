@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { exhaustiveGuard } from '../utils.mts'
+import { exhaustiveGuard } from '../utils.ts'
 
 describe('exhaustiveGuard', () => {
 	it('does something', () => {

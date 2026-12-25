@@ -9,14 +9,14 @@ import { relative, resolve } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import type { HashesCollection } from '../types.mts'
-import { generateSRIHash } from '../core.mts'
-import { doesFileExist, scanDirectory } from '../fs.mts'
+import type { HashesCollection } from '../types.ts'
+import { generateSRIHash } from '../core.ts'
+import { doesFileExist, scanDirectory } from '../fs.ts'
 
 const testsDir = new URL('.', import.meta.url).pathname
 
 describe('doesFileExist', () => {
-	it.each([['./core.test.mts'], ['../core.mts'], ['../main.mts']])(
+	it.each([['./core.test.ts'], ['../core.ts'], ['../main.ts']])(
 		'returns true for existing files',
 		async (filename: string) => {
 			expect(await doesFileExist(resolve(testsDir, filename))).toBe(true)

@@ -23,9 +23,9 @@ import {
   it,
 } from "vitest";
 
-import type { HashesModule } from "../core.mts";
-import { generateSRIHash } from "../core.mts";
-import { doesFileExist } from "../fs.mts";
+import type { HashesModule } from "../core.ts";
+import { generateSRIHash } from "../core.ts";
+import { doesFileExist } from "../fs.ts";
 
 const execFile = promisify(_execFile);
 
