@@ -20,10 +20,6 @@
 **/tests/playground/*.mjs
 **/*-test-artifact.*
 
-# moon
-.moon/cache
-.moon/docker
-
 # logs
 npm-debug.log*
 yarn-debug.log*

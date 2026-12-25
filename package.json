@@ -13,10 +13,12 @@
       "default": "./dist/main.mjs"
     },
     "./core": {
+      "types": "./dist/core.d.ts",
       "import": "./dist/core.mjs",
       "default": "./dist/core.mjs"
     },
     "./state": {
+      "types": "./dist/state.d.ts",
       "import": "./dist/state.mjs",
       "default": "./dist/state.mjs"
     }
@@ -39,11 +41,13 @@
     "lint:biome": "biome lint . --error-on-warnings",
     "lint:publint": "pnpm build && publint",
     "lint:tsc": "tsc -p . --noEmit",
-    "prepublishOnly": "pnpm lint && pnpm test:unit:cov",
-    "test": "pnpm run test:unit:cov && pnpm run test:e2e",
-    "test:e2e": "pnpm build && vitest -c vitest.config.e2e.ts run",
+    "prepublishOnly": "pnpm lint && pnpm run test:unit:cov:run",
+    "test": "pnpm build && pnpm run test:unit:cov:run && pnpm run test:e2e:run",
+    "test:e2e": "pnpm build && pnpm run test:e2e:run",
+    "test:e2e:run": "vitest -c vitest.config.e2e.ts run",
     "test:unit": "pnpm build && vitest -c vitest.config.unit.ts run",
-    "test:unit:cov": "pnpm build && vitest -c vitest.config.unit.ts run --coverage"
+    "test:unit:cov": "pnpm build && pnpm run test:unit:cov:run",
+    "test:unit:cov:run": "vitest -c vitest.config.unit.ts run --coverage"
   },
   "keywords": [
     "astro",
