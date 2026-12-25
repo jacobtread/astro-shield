@@ -70,7 +70,6 @@
     },
     "devDependencies": {
         "@types/node": "^24.0.0",
-        "astro": "^7.2.1",
         "get-tsconfig": "^4.8.1",
         "rollup": "^4.24.3",
         "rollup-plugin-dts": "^6.1.1",
