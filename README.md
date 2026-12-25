@@ -51,8 +51,9 @@ export default defineConfig({
 
 ## Main Contributors
 
-This library has been created and is being maintained by
-[KindSpells Labs](https://kindspells.dev/?utm_source=github&utm_medium=astro_sri_scp&utm_campaign=floss).
+This library was created by
+[KindSpells Labs](https://kindspells.dev/?utm_source=github&utm_medium=astro_sri_scp&utm_campaign=floss)
+and this fork is maintained by [jacobtread](https://github.com/jacobtread).
 
 ## License
 
