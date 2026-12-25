@@ -6,7 +6,7 @@ export default defineConfig({
 		dts({
 			bundleTypes: true,
 			entryRoot: 'src',
-			outDir: 'dist',
+			outDirs: 'dist',
 			tsconfigPath: './tsconfig.dts.json',
 		}),
 	],
